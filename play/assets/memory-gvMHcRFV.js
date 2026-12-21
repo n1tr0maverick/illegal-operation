@@ -1,0 +1,1 @@
+var e=class{constructor(e){this.bytes=new Uint8Array(e)}read(e,t){return Array.from(this.bytes.slice(e,e+t))}write(e,t){let n=0;return t.forEach((t,r)=>{e+r>=this.bytes.length||(this.bytes[e+r]!==t&&n++,this.bytes[e+r]=t)}),n}},t=(e,t=2)=>e.toString(16).toUpperCase().padStart(t,`0`),n=e=>e.map(e=>t(e)).join(` `);export{t as n,n as r,e as t};

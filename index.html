@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Illegal Operation</title>
+<meta name="description" content="A first-person puzzle game set inside four operating systems. You are a process that should have been closed in 1998. Free, in your browser.">
+<meta property="og:title" content="Illegal Operation">
+<meta property="og:description" content="A first-person puzzle game set inside four operating systems. Copy. Paste. Get out.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://n1tr0maverick.github.io/illegal-operation/">
+<meta property="og:image" content="https://n1tr0maverick.github.io/illegal-operation/og.jpg">
+<meta property="og:video" content="https://n1tr0maverick.github.io/illegal-operation/trailer-720.mp4">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M7 9 5 3.500Q6.500 .8 8.500 3L9 9M11 9l.5-6Q13.500 .8 15 3.500L13 9' fill='none' stroke='%23889' stroke-width='1.600'/%3E%3Cpath d='M5.500 8.500h9L18 19H2z' fill='%23008080'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="themes.css">
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: #008080; color: #fff; font: 1.05rem/1.5 Tahoma, Geneva, Verdana, sans-serif; }
+  a { color: inherit; }
+  h1, h2, p { margin: 0; }
+  :focus-visible { outline: 2px dotted currentColor; outline-offset: 3px; }
+
+  /* the desktop, with the trailer open on it */
+  .home { display: grid; justify-items: center; gap: clamp(1rem, 2.6vh, 1.8rem); padding: clamp(1.4rem, 4.5vh, 3.2rem) 1.2rem clamp(2.5rem, 7vh, 5rem); }
+  .lead { width: min(100%, calc((100vh - 25rem) * 16 / 9), 1240px); min-width: min(100%, 44rem); display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem 2.5rem; }
+  .name { font: var(--logo-font); font-size: clamp(2.7rem, 7.4vw, 5.6rem); line-height: .86; letter-spacing: var(--logo-space); text-transform: uppercase; text-shadow: var(--logo-shadow); }
+  .name span { display: block; }
+  .lead p { flex: 1 1 15rem; max-width: 23rem; }
+  .win { width: min(100%, calc((100vh - 25rem) * 16 / 9), 1240px); min-width: min(100%, 44rem); background: var(--face); box-shadow: var(--frame), 0 1.2rem 3rem #0006; padding: var(--frame-pad); color: var(--text); }
+  .bar { display: flex; align-items: center; min-height: 1.6rem; padding: 0 .5rem; background: var(--title); color: var(--title-text); font: var(--title-font); }
+  video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; margin-top: 3px; }
+  .btn { display: inline-block; padding: .75rem 2rem; background: var(--btn); color: #000; text-decoration: none; font: 700 1.12rem Tahoma, Geneva, Verdana, sans-serif; box-shadow: var(--btn-frame), 0 0 0 1px #000; }
+  .btn:active { box-shadow: var(--btn-down); padding: calc(.75rem + 1px) calc(2rem - 1px) calc(.75rem - 1px) calc(2rem + 1px); }
+  .under { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem 1.5rem; padding: .9rem .6rem .6rem; }
+
+  /* one full window per world */
+  .era { position: relative; min-height: min(92vh, 56vw + 14rem); display: flex; align-items: flex-end; background: #000 center / cover no-repeat; overflow: hidden; }
+  .era::before { content: ''; position: absolute; inset: 0; background: linear-gradient(15deg, #000c 0%, #0006 30%, transparent 58%); }
+  .era > div { position: relative; padding: clamp(1.4rem, 5vw, 4.5rem); max-width: 43rem; text-shadow: 0 1px 2px #000, 0 0 1rem #0009; }
+  .era h2 { font: var(--logo-font); font-size: clamp(5rem, 15vw, 11rem); line-height: .86; letter-spacing: var(--logo-space); text-shadow: var(--logo-shadow); }
+  .era b { display: block; margin: 1rem 0 .4rem; font-size: clamp(1.3rem, 2.4vw, 1.8rem); line-height: 1.2; }
+  .era p { max-width: 34rem; }
+
+  .last { display: grid; gap: 2.2rem; justify-items: center; padding: clamp(3rem, 9vh, 6rem) 1.2rem calc(clamp(3rem, 9vh, 6rem) + 2.7rem); background: #1c4fc0 linear-gradient(#2a63d8, #15409f); text-align: center; }
+  .last dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.500rem, 1fr)); gap: 1rem 1.5rem; margin: 0; width: min(100%, 52rem); }
+  dt { font: 700 1.15rem Tahoma, Geneva, Verdana, sans-serif; } dd { margin: 0; opacity: .88; }
+  .last small { max-width: 38rem; font-size: .92rem; opacity: .88; }
+
+  /* the taskbar belongs to whichever world you're looking at */
+  #task { position: fixed; z-index: 5; inset: auto 0 0; display: flex; align-items: stretch; gap: 4px; height: 2.7rem; padding: var(--task-pad); background: var(--task); box-shadow: var(--task-frame); color: var(--task-text); font: .92rem Tahoma, Geneva, Verdana, sans-serif; }
+  #task a { display: flex; align-items: center; gap: .4rem; text-decoration: none; }
+  #start { padding: var(--start-pad); background: var(--start); box-shadow: var(--start-frame); border-radius: var(--start-radius); font: var(--start-font); font-size: 1.02rem; color: var(--start-text); text-shadow: var(--start-shadow); }
+  #start svg { height: 1.4rem; }
+  .tab { padding: 0 .8rem; background: var(--slot); box-shadow: var(--slot-frame); border-radius: var(--slot-radius); }
+  #now { margin-left: auto; display: flex; align-items: center; padding: 0 .9rem; background: var(--tray); box-shadow: var(--tray-frame); font-variant-numeric: tabular-nums; }
+  @media (max-width: 720px) { .lead .btn { width: 100%; text-align: center; } .tab { display: none !important; } .era { min-height: 78vh; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body data-world="w98">
+<main>
+  <header class="home" data-world="w98" data-era="w98">
+    <div class="lead">
+      <h1 class="name"><span>Illegal</span><span>Operation</span></h1>
+      <p>A first-person puzzle game set inside four operating systems. You are a process that should have been closed in 1998.</p>
+    </div>
+    <div class="win" id="trailer">
+      <div class="bar">Trailer</div>
+      <video controls playsinline preload="metadata" poster="poster.jpg" aria-label="Trailer for Illegal Operation, 72 seconds, with music">
+        <source src="trailer-720.mp4" type="video/mp4" media="(max-width: 900px)">
+        <source src="trailer.mp4" type="video/mp4">
+      </video>
+      <div class="under"><span>Free. Nothing to install.</span><a class="btn" href="play/">Play the game</a></div>
+    </div>
+  </header>
+
+  <section class="era" data-world="w98" data-era="w98" style="background-image:url(w98.jpg)"><div>
+    <h2>98</h2><b>Nothing is protected.</b>
+    <p>Copy the 01 from an open window, paste it on a locked door, and the door opens. Paste something too big and it spills into whatever lives next door.</p>
+  </div></section>
+  <section class="era" data-world="nt" data-era="nt" style="background-image:url(nt.jpg)"><div>
+    <h2>NT</h2><b>Everything is protected.</b>
+    <p>Every paste is checked against who you are. So be someone else.</p>
+  </div></section>
+  <section class="era" data-world="w2000" data-era="w2000" style="background-image:url(w2000.jpg)"><div>
+    <h2>2000</h2><b>Policy applies to you.</b>
+    <p>One value rules everything beneath it: doors, bridges, gravity. Move yourself to where the rules suit you.</p>
+  </div></section>
+  <section class="era" data-world="xp" data-era="xp" style="background-image:url(xp.jpg)"><div>
+    <h2>XP</h2><b>Lovely. Infested.</b>
+    <p>Undo is gone. You can roll the whole world back instead, but not yourself, and a worm keeps rewriting it.</p>
+  </div></section>
+
+  <section class="last" data-era="xp">
+    <a class="btn" href="play/">Play the game</a>
+    <dl>
+      <div><dt>W A S D</dt><dd>Move</dd></div><div><dt>Mouse</dt><dd>Look</dd></div><div><dt>Space</dt><dd>Jump</dd></div><div><dt>C</dt><dd>Copy</dd></div>
+      <div><dt>V</dt><dd>Paste</dd></div><div><dt>Z</dt><dd>Undo</dd></div><div><dt>E</dt><dd>Each world's own trick</dd></div><div><dt>H</dt><dd>Hint</dd></div>
+    </dl>
+    <small>Best on a computer with a mouse and keyboard. Controllers and touch work too. Every picture and sound in the game is made in code. An independent project, not connected with Microsoft.</small>
+  </section>
+</main>
+<nav id="task" aria-label="Start and trailer">
+  <a id="start" href="play/" title="Start the game"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 9 5 3.500Q6.500 .8 8.500 3L9 9M11 9l.5-6Q13.500 .8 15 3.500L13 9" fill="none" stroke="var(--mark-wire)" stroke-width="1.600"/><path d="M5.500 8.500h9L18 19H2z" fill="var(--mark-body)"/></svg>Start</a>
+  <a class="tab" href="#trailer">Trailer</a>
+  <span id="now"></span>
+</nav>
+<script>
+  // Whichever era fills the middle of the screen owns the taskbar
+  const era = new IntersectionObserver((seen) => seen.forEach((e) => { if (e.isIntersecting) document.body.dataset.world = e.target.dataset.era; }), { rootMargin: '-50% 0px -50% 0px' });
+  document.querySelectorAll('[data-era]').forEach((n) => era.observe(n));
+  const tick = () => { document.getElementById('now').textContent = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }); };
+  tick(); setInterval(tick, 10000);
+</script>
+</body>
+</html>

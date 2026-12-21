@@ -1,0 +1,160 @@
+/* One set of variables per system. Everything else is in style.css. Nested [data-world] elements re-theme themselves. */
+:root { --console: 'Lucida Console', 'Lucida Sans Typewriter', Menlo, 'DejaVu Sans Mono', monospace; }
+
+/* ---------------------------------------------------------------- 98 */
+[data-world=w98] {
+  --font: 'Microsoft Sans Serif', 'MS Sans Serif', Tahoma, Geneva, Verdana, sans-serif; --mono: 'Courier New', Courier, monospace; --bold: Tahoma, Geneva, Verdana, sans-serif;
+  --text: #000; --dim: #4a4a4a; --off: #808080; --off-shadow: 1px 1px 0 #fff; --accent: #000080; --good: #6dff8c; --cap: butt;
+  --face: #c0c0c0;
+  --frame: inset -1px -1px #000, inset 1px 1px #dfdfdf, inset -2px -2px #808080, inset 2px 2px #fff; --frame-pad: 4px; --win-radius: 0;
+  --title: linear-gradient(90deg, #000080, #1084d0); --title-off: linear-gradient(90deg, #808080, #b5b5b5); --title-text: #fff; --title-font: 700 .82rem Tahoma, Geneva, Verdana, sans-serif; --title-h: 1.35rem; --title-shadow: none; --title-radius: 0;
+  --btn: #c0c0c0; --btn-hover: #c0c0c0; --btn-pressed: #c0c0c0; --btn-frame: inset -1px -1px #000, inset 1px 1px #fff, inset -2px -2px #808080, inset 2px 2px #dfdfdf; --btn-down: inset 0 0 0 1px #000, inset 0 0 0 2px #808080; --btn-radius: 0;
+  --focus: 1px dotted #000; --focus-in: -5px;
+  --x-bg: #c0c0c0; --x-hover: #c0c0c0; --x-frame: var(--btn-frame); --x-ink: #000; --x-w: 1.05rem; --x-h: .95rem; --x-radius: 0;
+  --key: #c0c0c0; --key-frame: var(--btn-frame); --key-radius: 0;
+  --field: #fff; --field-text: #000; --field-frame: inset 1px 1px #808080, inset -1px -1px #fff, inset 2px 2px #000, inset -2px -2px #dfdfdf; --field-radius: 0; --radio-frame: inset 1px 1px 0 1px #808080, inset -1px -1px #dfdfdf; --check: #000; --check-radius: 0;
+  --group: inset 0 0 0 1px #808080, inset 2px 2px 0 0 #fff, 1px 1px #fff; --group-radius: 0; --legend: #000;
+  --track: #000; --track-frame: 1px 1px #fff, -1px -1px #808080; --thumb: #c0c0c0; --thumb-frame: var(--btn-frame); --thumb-radius: 0;
+  --head: #c0c0c0; --head-frame: inset -1px -1px #808080, inset 1px 1px #fff;
+  --tip: #ffffe1; --tip-text: #000; --tip-line: #000; --tip-tail: #ffffe1; --tip-frame: 0 0 0 1px #000, 3px 3px 0 #0005; --tip-radius: 0; --balloon-radius: 10px;
+  --zone-font: 700 2.4rem 'Courier New', Courier, monospace; --zone-space: .16em; --zone-shadow: 3px 3px 0 #000;
+  --task-h: 2.2rem; --task-pad: 4px 3px 3px; --task: #c0c0c0; --task-frame: inset 0 1px #dfdfdf, inset 0 2px #fff; --task-text: #000;
+  --start: #c0c0c0; --start-hover: #c0c0c0; --start-frame: var(--btn-frame); --start-pad: 0 .55rem 0 .4rem; --start-radius: 0; --start-font: 700 .86rem Tahoma, Geneva, Verdana, sans-serif; --start-text: #000; --start-shadow: none; --mark-wire: #555; --mark-body: #008080;
+  --slot: #c0c0c0; --slot-frame: var(--btn-frame); --slot-radius: 0; --tray: #c0c0c0; --tray-frame: inset 1px 1px #808080, inset -1px -1px #fff;
+  --meter: #fff; --meter-frame: inset 1px 1px #808080, inset -1px -1px #dfdfdf; --meter-radius: 0;
+  --fill: repeating-linear-gradient(90deg, #000080 0 8px, transparent 8px 10px); --fill-low: repeating-linear-gradient(90deg, #c00000 0 8px, transparent 8px 10px);
+  --veil: #0006; --menu: #c0c0c0; --menu-frame: var(--frame); --menu-pad: 3px; --menu-radius: 0; --menu-x: 3px; --menu-y: -3px; --who: none; --who-bg: none; --banner: block; --banner-bg: linear-gradient(0deg, #000080, #1084d0); --banner-font: 400 1.15rem/1.75rem 'Arial Narrow', Arial, sans-serif; --items: none; --sel: #000080; --sel-text: #fff; --rule: linear-gradient(#808080 50%, #fff 50%);
+  --logo-font: 900 1em/1 'Arial Black', 'Franklin Gothic Heavy', Arial, sans-serif; --logo-space: -.055em; --logo-ink: #fff; --logo-case: uppercase;
+  --logo-shadow: .022em .022em 0 #000080, .044em .044em 0 #000080, .066em .066em 0 #1084d0, .088em .088em 0 #000;
+  --title-veil: linear-gradient(105deg, #001a1acc 0%, #001a1a66 42%, transparent 70%); --lines: 'Courier New', Courier, monospace; --clip-a: #33353c; --clip-b: #0c0d10;
+}
+/* ---------------------------------------------------------------- NT: the same parts, less charm */
+[data-world=nt] {
+  --bold: var(--font); --font: Arial, Helvetica, sans-serif; --mono: 'Lucida Console', Monaco, 'Courier New', monospace;
+  --text: #000; --dim: #444; --off: #7c7c7c; --off-shadow: 1px 1px 0 #e8e8e8; --accent: #000; --good: #fff; --cap: butt;
+  --face: #b9b9b9;
+  --frame: 0 0 0 1px #000, inset 1px 1px #ededed, inset -1px -1px #6c6c6c; --frame-pad: 3px; --win-radius: 0;
+  --title: #000070; --title-off: #7a7a7a; --title-text: #fff; --title-font: 700 .84rem var(--font); --title-h: 1.35rem; --title-shadow: none; --title-radius: 0;
+  --btn: #b9b9b9; --btn-hover: #c4c4c4; --btn-pressed: #a8a8a8; --btn-frame: 0 0 0 1px #000, inset 1px 1px #ededed, inset -1px -1px #6c6c6c; --btn-down: 0 0 0 1px #000, inset 1px 1px #6c6c6c; --btn-radius: 0;
+  --focus: 1px dotted #000; --focus-in: -5px;
+  --x-bg: #b9b9b9; --x-hover: #cfcfcf; --x-frame: inset 1px 1px #ededed, inset -1px -1px #6c6c6c; --x-ink: #000; --x-w: 1.05rem; --x-h: .95rem; --x-radius: 0;
+  --key: #dcdcdc; --key-frame: 0 0 0 1px #000; --key-radius: 0;
+  --field: #fff; --field-text: #000; --field-frame: inset 0 0 0 1px #000; --field-radius: 0; --radio-frame: inset 0 0 0 1px #000; --check: #000; --check-radius: 0;
+  --group: inset 0 0 0 1px #6c6c6c; --group-radius: 0; --legend: #000;
+  --track: #000; --track-frame: none; --thumb: #b9b9b9; --thumb-frame: var(--btn-frame); --thumb-radius: 0;
+  --head: #b9b9b9; --head-frame: inset 0 -1px #000;
+  --tip: #f4f4f0; --tip-text: #000; --tip-line: #000; --tip-tail: #f4f4f0; --tip-frame: 0 0 0 1px #000; --tip-radius: 0; --balloon-radius: 0;
+  --zone-font: 700 2.5rem Arial, Helvetica, sans-serif; --zone-space: .3em; --zone-shadow: 0 2px 0 #000, 0 0 18px #000;
+  --task-h: 2.1rem; --task-pad: 4px; --task: #b9b9b9; --task-frame: 0 -1px #000, inset 0 1px #ededed; --task-text: #000;
+  --start: #b9b9b9; --start-hover: #c4c4c4; --start-frame: var(--btn-frame); --start-pad: 0 .6rem 0 .45rem; --start-radius: 0; --start-font: 700 .85rem var(--font); --start-text: #000; --start-shadow: none; --mark-wire: #333; --mark-body: #111;
+  --slot: #b9b9b9; --slot-frame: inset 0 0 0 1px #6c6c6c; --slot-radius: 0; --tray: #b9b9b9; --tray-frame: inset 0 0 0 1px #6c6c6c;
+  --meter: #fff; --meter-frame: inset 0 0 0 1px #000; --meter-radius: 0; --fill: #000070; --fill-low: #b00000;
+  --veil: #0008; --menu: #b9b9b9; --menu-frame: var(--frame); --menu-pad: 3px; --menu-radius: 0; --menu-x: 4px; --menu-y: 0px; --who: none; --who-bg: none; --banner: block; --banner-bg: #000; --banner-font: 700 .98rem/1.75rem Arial, sans-serif; --items: none; --sel: #000070; --sel-text: #fff; --rule: linear-gradient(#6c6c6c 50%, #ededed 50%);
+  --logo-font: 700 1em/1 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif; --logo-space: -.03em; --logo-ink: #fff; --logo-case: uppercase; --logo-shadow: 0 .03em 0 #000, 0 0 .5em #000a;
+  --title-veil: linear-gradient(105deg, #000d 0%, #0007 45%, transparent 75%); --lines: 'Lucida Console', Monaco, monospace; --clip-a: #2b2d30; --clip-b: #050506;
+}
+/* ---------------------------------------------------------------- 2000: warmer grey, calmer blue */
+[data-world=w2000] {
+  --bold: var(--font); --font: Tahoma, 'Segoe UI', Geneva, Verdana, sans-serif; --mono: 'Lucida Console', Monaco, monospace;
+  --text: #1a1a1a; --dim: #5d5a52; --off: #8d897f; --off-shadow: 1px 1px 0 #fff; --accent: #0a246a; --good: #a6d8ff; --cap: butt;
+  --face: #d4d0c8;
+  --frame: inset -1px -1px #404040, inset 1px 1px #ece9e2, inset -2px -2px #808080, inset 2px 2px #fff, 0 10px 30px #0004; --frame-pad: 4px; --win-radius: 0;
+  --title: linear-gradient(90deg, #0a246a, #a6caf0); --title-off: linear-gradient(90deg, #808080, #c0c0c0); --title-text: #fff; --title-font: 700 .82rem var(--font); --title-h: 1.4rem; --title-shadow: none; --title-radius: 0;
+  --btn: #d4d0c8; --btn-hover: #dcd9d2; --btn-pressed: #cbc7be; --btn-frame: inset -1px -1px #404040, inset 1px 1px #fff, inset -2px -2px #808080; --btn-down: inset 1px 1px #404040, inset -1px -1px #fff, inset 2px 2px #808080; --btn-radius: 0;
+  --focus: 1px dotted #000; --focus-in: -4px;
+  --x-bg: #d4d0c8; --x-hover: #dedbd4; --x-frame: var(--btn-frame); --x-ink: #000; --x-w: 1.1rem; --x-h: 1rem; --x-radius: 0;
+  --key: #ece9e2; --key-frame: inset -1px -1px #808080, inset 1px 1px #fff, 0 0 0 1px #0003; --key-radius: 1px;
+  --field: #fff; --field-text: #1a1a1a; --field-frame: inset 1px 1px #808080, inset -1px -1px #fff, inset 2px 2px #404040, inset -2px -2px #d4d0c8; --field-radius: 0; --radio-frame: inset 1px 1px 0 1px #808080; --check: #0a246a; --check-radius: 0;
+  --group: inset 0 0 0 1px #a9a59b, inset 2px 2px #f4f2ee; --group-radius: 0; --legend: #0a246a;
+  --track: #808080; --track-frame: 0 1px #fff; --thumb: #d4d0c8; --thumb-frame: var(--btn-frame); --thumb-radius: 0;
+  --head: #d4d0c8; --head-frame: inset -1px -1px #808080, inset 1px 1px #fff;
+  --tip: #ffffe1; --tip-text: #1a1a1a; --tip-line: #333; --tip-tail: #ffffe1; --tip-frame: 0 0 0 1px #333, 2px 3px 6px #0005; --tip-radius: 0; --balloon-radius: 7px;
+  --zone-font: 400 2.7rem Tahoma, 'Segoe UI', Verdana, sans-serif; --zone-space: .1em; --zone-shadow: 0 2px 3px #0a1c3a, 0 0 22px #0a1c3aaa;
+  --task-h: 2.2rem; --task-pad: 4px 3px 3px; --task: #d4d0c8; --task-frame: inset 0 1px #ece9e2, inset 0 2px #fff; --task-text: #1a1a1a;
+  --start: #d4d0c8; --start-hover: #dcd9d2; --start-frame: var(--btn-frame); --start-pad: 0 .6rem 0 .45rem; --start-radius: 0; --start-font: 700 .84rem var(--font); --start-text: #1a1a1a; --start-shadow: none; --mark-wire: #6c7480; --mark-body: #3a6ea5;
+  --slot: #dfdcd5; --slot-frame: inset -1px -1px #fff, inset 1px 1px #808080; --slot-radius: 0; --tray: #d4d0c8; --tray-frame: inset 1px 1px #808080, inset -1px -1px #fff;
+  --meter: #fff; --meter-frame: inset 1px 1px #808080, inset -1px -1px #ece9e2; --meter-radius: 0; --fill: linear-gradient(90deg, #0a246a, #6f9ed6); --fill-low: linear-gradient(90deg, #8a1010, #d85a4a);
+  --veil: #0a1c3a66; --menu: #d4d0c8; --menu-frame: var(--frame); --menu-pad: 3px; --menu-radius: 0; --menu-x: 3px; --menu-y: -3px; --who: none; --who-bg: none; --banner: block; --banner-bg: linear-gradient(0deg, #0a246a, #3a6ea5 60%, #a6caf0); --banner-font: 400 1.08rem/1.75rem Tahoma, Verdana, sans-serif; --items: none; --sel: #0a246a; --sel-text: #fff; --rule: linear-gradient(#808080 50%, #fff 50%);
+  --logo-font: 400 1em/1 Tahoma, 'Segoe UI', Verdana, sans-serif; --logo-space: -.055em; --logo-ink: #fff; --logo-case: none; --logo-shadow: 0 .02em .04em #0a1c3a, 0 0 .5em #0a1c3a99;
+  --title-veil: linear-gradient(105deg, #0a1c3acc 0%, #0a1c3a55 45%, transparent 72%); --lines: Tahoma, Verdana, sans-serif; --clip-a: #3f6b9d; --clip-b: #14305c;
+}
+/* ---------------------------------------------------------------- XP: everything is fine */
+[data-world=xp] {
+  --bold: var(--font); --font: Tahoma, 'Segoe UI', Geneva, Verdana, sans-serif; --mono: 'Lucida Console', Monaco, monospace;
+  --text: #15181c; --dim: #54584f; --off: #a5a294; --off-shadow: none; --accent: #2f8f2a; --good: #a8ff7c; --cap: round;
+  --face: #ece9d8;
+  --frame: inset 0 0 0 1px #0831c9, inset 0 0 0 3px #1658ea, 0 8px 26px #0005; --frame-pad: 3px; --win-radius: 8px 8px 0 0;
+  --title: linear-gradient(180deg, #0a57d8 0%, #4aa0ff 6%, #1470f4 12%, #0a55e4 38%, #0a5cf0 78%, #1a72ff 90%, #0846c4 100%); --title-off: linear-gradient(180deg, #8fa5cf 0%, #b7c8ea 7%, #8ba6dc 14%, #7f9ad2 80%, #93aee4 92%, #7189bd 100%); --title-text: #fff; --title-font: 700 .92rem 'Trebuchet MS', Tahoma, sans-serif; --title-h: 1.85rem; --title-shadow: 1px 1px 1px #0b2a80; --title-radius: 6px 6px 0 0;
+  --btn: linear-gradient(180deg, #fff 0%, #f6f4ec 45%, #ebe8dc 88%, #d9d3c1 100%); --btn-hover: linear-gradient(180deg, #fffaf0 0%, #fdf3df 50%, #f7e0ae 88%, #f0c97a 100%); --btn-pressed: linear-gradient(180deg, #dcd8ca, #e8e5d8); --btn-frame: inset 0 0 0 1px #0a3f78; --btn-down: inset 0 0 0 1px #0a3f78, inset 1px 2px 3px #0003; --btn-radius: 3px;
+  --focus: 1px dotted #000; --focus-in: -4px;
+  --x-bg: radial-gradient(circle at 30% 25%, #ff9d7e, #e2512c 50%, #b52c0c); --x-hover: radial-gradient(circle at 30% 25%, #ffc0a8, #f26a44 50%, #c83c18); --x-frame: inset 0 0 0 1px #fff; --x-ink: #fff; --x-w: 1.3rem; --x-h: 1.3rem; --x-radius: 4px;
+  --key: linear-gradient(180deg, #fff, #e4e0d0); --key-frame: inset 0 0 0 1px #9a9684, 0 1px 1px #0003; --key-radius: 3px;
+  --field: #fff; --field-text: #15181c; --field-frame: inset 0 0 0 1px #7f9db9; --field-radius: 0; --radio-frame: inset 0 0 0 1px #3a6c98, inset 1px 2px 3px #0002; --check: #1f9a1f; --check-radius: 0;
+  --group: inset 0 0 0 1px #d0ccb8, inset 0 1px 0 1px #fff8; --group-radius: 5px; --legend: #0a46c8;
+  --track: #f0efe6; --track-frame: inset 0 0 0 1px #9d9c94; --thumb: linear-gradient(180deg, #fff, #f2f0e6 70%, #45b83a 72%, #2f9a28); --thumb-frame: inset 0 0 0 1px #7a8a94; --thumb-radius: 3px;
+  --head: linear-gradient(180deg, #fdfdf8, #e8e5d4); --head-frame: inset 0 -2px #d2cdb6;
+  --tip: linear-gradient(180deg, #fff, #fffbe0); --tip-text: #15181c; --tip-line: #77745c; --tip-tail: #fffbe0; --tip-frame: 0 0 0 1px #8a8768, 2px 4px 9px #0004; --tip-radius: 6px; --balloon-radius: 9px;
+  --zone-font: italic 700 2.8rem 'Trebuchet MS', Tahoma, sans-serif; --zone-space: 0; --zone-shadow: 0 2px 4px #0a2a66cc, 0 0 24px #0a2a6688;
+  --task-h: 2.3rem; --task-pad: 0; --task: linear-gradient(180deg, #1d48ae 0%, #5b9bf4 5%, #3a7df0 11%, #2a63dc 22%, #2560dc 60%, #2a68e6 84%, #1c4cb8 96%, #143c96 100%); --task-frame: 0 -1px #0c2f86; --task-text: #fff;
+  --start: linear-gradient(180deg, #2a6c22 0%, #8fd07c 7%, #56b04a 16%, #3c9a34 40%, #369230 70%, #48aa3c 88%, #256a1e 100%); --start-hover: linear-gradient(180deg, #2f7a26 0%, #aee69a 7%, #6ac45c 16%, #48aa3e 45%, #40a238 70%, #58bc4a 88%, #2c7a24 100%); --start-frame: 2px 0 5px #0008, inset 0 1px #fff5; --start-pad: 0 1.5rem 0 .7rem; --start-radius: 0 12px 12px 0; --start-font: italic 700 1.12rem 'Trebuchet MS', Tahoma, sans-serif; --start-text: #fff; --start-shadow: 1px 1px 2px #0009; --mark-wire: #fff; --mark-body: #fff;
+  --slot: linear-gradient(180deg, #7ab4ff 0%, #4a92fa 14%, #3c81f3 60%, #3a7cec 100%); --slot-frame: inset 0 0 0 1px #1c4fb688, inset 0 1px 2px #fff6; --slot-radius: 3px; --tray: linear-gradient(180deg, #0e78d0 0%, #5cc8fa 6%, #22a4ee 14%, #1590e4 55%, #18a0f0 88%, #0c70c0 100%); --tray-frame: inset 1px 0 #0c3f9a, inset 2px 0 2px #8fdcff;
+  --meter: linear-gradient(180deg, #c9cdc6, #fff 40%); --meter-frame: inset 0 0 0 1px #4a5a6a, inset 0 1px 3px #0005; --meter-radius: 3px;
+  --fill: linear-gradient(180deg, #fff9 0%, transparent 45%, #0002), repeating-linear-gradient(90deg, #2fc42c 0 8px, transparent 8px 10px); --fill-low: linear-gradient(180deg, #fff9 0%, transparent 45%, #0002), repeating-linear-gradient(90deg, #ee4422 0 8px, transparent 8px 10px);
+  --veil: #0a205055; --menu: #1f5fdc; --menu-frame: 0 0 0 1px #0a3cae, 3px -2px 14px #0007; --menu-pad: 0 2px 2px; --menu-radius: 8px 8px 0 0; --menu-x: 0px; --menu-y: 0px; --who: grid; --who-bg: linear-gradient(180deg, #1a5cd6, #4a90f4 12%, #1c60dc 30%, #2f74ea); --banner: none; --banner-bg: none; --banner-font: inherit; --items: linear-gradient(180deg, #ff9a30 0 2px, #fff 2px); --sel: #2f6cd8; --sel-text: #fff; --rule: linear-gradient(90deg, transparent, #c8c4b0, transparent);
+  --logo-font: italic 700 1em/1 'Trebuchet MS', Tahoma, sans-serif; --logo-space: -.05em; --logo-ink: #fff; --logo-case: none; --logo-shadow: 0 .02em .05em #0a2a66, 0 0 .6em #0a2a6677;
+  --title-veil: linear-gradient(105deg, #0a2a6699 0%, #0a2a6633 45%, transparent 70%); --lines: Tahoma, Verdana, sans-serif; --clip-a: #3f8cf0; --clip-b: #0c3ca8;
+}
+/* parts that are shaped differently, not just coloured differently */
+#task #clip, #task #status { margin-block: var(--slot-gap, 0); }
+body[data-world=xp] { --slot-gap: 4px; }
+body[data-world=xp] #clip svg { color: #8a8468; }
+body[data-world=xp] #start span { text-transform: lowercase; }
+[data-world=xp] .notice, [data-world=xp] #why { text-shadow: none; }
+body[data-world=xp] .items { padding: .5rem; }
+.who .mark-icon { --mark-wire: #7d8696; --mark-body: #1f5fdc; }
+[data-world=xp] .stack > .ghost { box-shadow: var(--frame); }
+
+/* ---------------------------------------------------------------- starting up */
+.bootname { text-align: center; } .bootname small { display: block; } .bootname b { display: block; }
+[data-world=w98] .boot { background: linear-gradient(180deg, #2f6fc0, #9ec8ee 78%, #d8ecfa); color: #06264a; }
+.clouds { position: absolute; inset: 0; width: 100%; height: 100%; }
+[data-world=w98] .boot > *:not(.clouds) { position: relative; }
+[data-world=w98] .bootname small { font: 400 1.9rem/1 Arial, sans-serif; } [data-world=w98] .bootname b { font: 900 8.500rem/1 'Arial Black', Arial, sans-serif; letter-spacing: -.07em; color: #0a2450; text-shadow: 4px 4px 0 #fff; }
+[data-world=w98] .intro { font-size: 1.05rem; text-align: center; text-shadow: 0 0 6px #fff, 0 0 2px #fff; }
+[data-world=w98] .progress { position: fixed; left: 0; right: 0; bottom: 0; height: 1rem; } [data-world=w98] .ready .progress { visibility: visible; }
+[data-world=w98] .progress i { position: absolute; inset: 0 -100% 0 0; background: repeating-linear-gradient(90deg, #06264a 0, #4fa3e8 12.500%, #e8f4ff 25%, #4fa3e8 37.500%, #06264a 50%); animation: slide 3.2s linear infinite; }
+@keyframes slide { from { transform: translateX(-50%); } to { transform: none; } }
+
+[data-world=nt] .boot { background: #0000a0; color: #d8d8d8; font: 1rem/1.5 var(--console); align-items: flex-start; justify-content: flex-start; padding: clamp(1.2rem, 6vh, 4rem) clamp(1.2rem, 6vw, 5rem); }
+[data-world=nt] .bootname { text-align: left; } [data-world=nt] .bootname small, [data-world=nt] .bootname b { display: inline; font: inherit; } [data-world=nt] .bootname b::before { content: ' '; }
+.log { margin: 0; font: inherit; white-space: pre-wrap; } .log span { animation: line .01s linear calc(var(--i) * .26s + .1s) backwards; }
+[data-world=nt] .intro { color: #fff; max-width: 48rem; }
+[data-world=nt] .progress { width: 24rem; max-width: 100%; height: 1.1rem; background: repeating-linear-gradient(90deg, #4c4cc0 0 .55rem, transparent .55rem .8rem); } [data-world=nt] .progress i { position: absolute; inset: 0; background: repeating-linear-gradient(90deg, #d8d8d8 0 .55rem, transparent .55rem .8rem); animation: wipe 1.1s steps(18) both; }
+@keyframes wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+
+[data-world=w2000] .boot { background: linear-gradient(180deg, #fff 0 62%, #dfe7f1); color: #26384f; border-top: .6rem solid #0a246a; }
+[data-world=w2000] .bootname small { font: 400 1.5rem/1 Tahoma, sans-serif; color: #4b6484; } [data-world=w2000] .bootname b { font: 400 7rem/1.05 Tahoma, 'Segoe UI', sans-serif; letter-spacing: -.06em; color: #0a246a; }
+[data-world=w2000] .intro { text-align: center; font-size: 1rem; }
+[data-world=w2000] .progress { width: 20rem; height: .8rem; padding: 2px; border: 1px solid #7d8ea6; } [data-world=w2000] .progress i { display: block; height: 100%; background: repeating-linear-gradient(90deg, #0a246a 0 .5rem, transparent .5rem .65rem); animation: wipe 1.1s steps(24) both; }
+
+[data-world=xp] .boot { background: #000; color: #dfe6f2; } [data-world=xp] .boot button { color: var(--text); }
+[data-world=xp] .bootname small { font: italic 700 1.7rem/1 'Trebuchet MS', sans-serif; color: #fff; } [data-world=xp] .bootname b { font: italic 700 7.500rem/1 'Trebuchet MS', sans-serif; letter-spacing: -.05em; color: #ff8a3c; text-shadow: 0 0 .35em #ff8a3c55; }
+[data-world=xp] .intro { text-align: center; font-size: 1rem; }
+[data-world=xp] .progress { width: 11rem; height: 1.05rem; border: 2px solid #8d8d8d; border-radius: 6px; } [data-world=xp] .progress i { position: absolute; top: 1px; bottom: 1px; left: 0; width: 3.2rem; background: linear-gradient(180deg, #fff8, transparent 50%), repeating-linear-gradient(90deg, #2f63e8 0 .85rem, transparent .85rem 1.05rem); animation: run 1.5s linear infinite; }
+@keyframes run { from { transform: translateX(-3.4rem); } to { transform: translateX(11rem); } }
+
+/* ---------------------------------------------------------------- stopping */
+[data-world=w98] .dead { background: #0000a8; color: #fff; font: 700 1.1rem/1.5 'Courier New', Courier, monospace; display: flex; padding: 1.5rem; } [data-world=w98] .dead > div { margin: auto; max-width: 40em; }
+[data-world=w98] .dead h2 { width: max-content; margin: 0 auto 1.6rem; padding: 0 .6em; background: #a8a8a8; color: #0000a8; font: inherit; } .dead .mid { text-align: center; margin-top: 1.6rem; }
+[data-world=nt] .dead { background: #0000a0; color: #c8c8c8; font: .92rem/1.32 var(--console); padding: 1rem 1.2rem; } [data-world=nt] .dead p { margin-bottom: 1.1em; }
+[data-world=w2000] .dead { background: #0000aa; color: #fff; font: .98rem/1.4 var(--console); padding: 2.4rem 1.6rem; } [data-world=w2000] .dead p { margin-bottom: 1.4em; }
+[data-world=xp] .dead { background: #00309c; color: #fff; font: 1rem/1.4 var(--console); padding: 2rem 1.6rem; } [data-world=xp] .dead p { margin-bottom: 1.3em; }
+
+/* ---------------------------------------------------------------- finishing: that era's installer */
+[data-world=w98] .end { background: linear-gradient(180deg, #0000c8, #000014); } [data-world=w98] .end header { font: italic 700 2.7rem 'Times New Roman', Times, serif; text-shadow: 4px 4px 0 #000; } [data-world=w98] .end footer, [data-world=w2000] .end footer, [data-world=xp] .end footer { visibility: hidden; }
+[data-world=nt] .end { background: #0000a0; font-family: var(--console); padding-bottom: 0; } [data-world=nt] .end header { font: 700 1.1rem var(--console); color: #d8d8d8; border-bottom: 3px double #d8d8d8; padding-bottom: .5rem; } [data-world=nt] .end footer { margin: 0 calc(-1 * clamp(1rem, 5vw, 4rem)); padding: .2rem 1rem; background: #b9b9b9; color: #000; opacity: 1; }
+[data-world=nt] .end > .win { background: #0000a0; color: #d8d8d8; box-shadow: none; border: 3px double #d8d8d8; padding: 0; --dim: #a8a8d8; font-family: var(--console); } [data-world=nt] .end dd { font-family: var(--console); } [data-world=nt] .end > .win > .bar { background: none; color: #fff; border-bottom: 1px solid #d8d8d8; font-family: var(--console); } [data-world=nt] :is(.end, .boot) button { background: none; box-shadow: none; color: #fff; font-family: var(--console); } [data-world=nt] :is(.end, .boot) button::before { content: '[ '; } [data-world=nt] :is(.end, .boot) button::after { content: ' ]'; } [data-world=nt] :is(.end, .boot) button:is(:hover, :focus-visible) { background: #d8d8d8; color: #0000a0; outline: 0; }
+[data-world=w2000] .end { background: linear-gradient(160deg, #3a6ea5, #20466f); } [data-world=w2000] .end header { font-size: 2.2rem; }
+[data-world=w2000] .end .lines { background: #fff; margin: -1rem -1rem 0; padding: 1.2rem 1.2rem 1rem 9.5rem; box-shadow: inset 0 -1px #808080; min-height: 13rem; } [data-world=w2000] .end .body { position: relative; } .side { position: absolute; left: 0; top: 0; width: 8.500rem; height: 13rem; overflow: hidden; } .side svg { width: 100%; height: 100%; } [data-world=w2000] .end .stats { border: 0; }
+[data-world=xp] .end { background: linear-gradient(180deg, #00309c 0 5.5rem, transparent 5.5rem calc(100% - 5rem), #00309c calc(100% - 5rem)), radial-gradient(circle at 8% 20%, #a9c4f6, #5a7edc 38%); } [data-world=xp] .end header { font-size: 2.2rem; height: 3.6rem; }
+[data-world=xp] .end::before { content: ''; position: fixed; left: 0; right: 0; top: 5.500rem; height: 2px; background: linear-gradient(90deg, transparent, #fff, transparent); } [data-world=xp] .end::after { content: ''; position: fixed; left: 0; right: 0; bottom: 5rem; height: 2px; background: linear-gradient(90deg, #f0a050, #f0a050 40%, transparent); }
